@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Rubik 3×3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Rubik 3×3</h1>
+    <div class="actions">
+      <button id="btn-scramble" class="primary">Xáo trộn <kbd>Space</kbd></button>
+      <button id="btn-undo">Hoàn tác <kbd>⌫</kbd></button>
+      <button id="btn-reset">Đặt lại <kbd>Esc</kbd></button>
+      <button id="btn-help">Phím tắt <kbd>H</kbd></button>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="hud-item"><span class="hud-label">Thời gian</span><span id="hud-time" class="hud-value">00:00.00</span></div>
+    <div class="hud-item"><span class="hud-label">Số nước</span><span id="hud-moves" class="hud-value">0</span></div>
+    <div class="hud-item"><span class="hud-label">Kỷ lục thời gian</span><span id="hud-best" class="hud-value">--</span></div>
+    <div class="hud-item"><span class="hud-label">Ít nước nhất</span><span id="hud-best-moves" class="hud-value">--</span></div>
+  </section>
+
+  <main id="stage">
+    <div id="scene">
+      <div id="cube"></div>
+    </div>
+    <div id="double-badge" hidden>Nửa vòng (×2): nhấn phím mặt</div>
+    <div id="status"></div>
+    <div id="win" hidden>
+      <div class="win-box">
+        <div class="win-title">🎉 Chúc mừng!</div>
+        <div id="win-text"></div>
+        <button id="btn-win-again" class="primary">Xáo trộn lại</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="panel">
+    <div id="move-buttons" class="move-buttons"></div>
+    <label class="speed">
+      Tốc độ xoay
+      <input id="speed" type="range" min="1" max="10" step="1" value="6">
+    </label>
+  </section>
+
+  <div id="help" hidden>
+    <div class="help-box">
+      <h2>Hướng dẫn &amp; phím tắt</h2>
+      <div class="help-grid">
+        <div>
+          <h3>Xoay lớp</h3>
+          <table>
+            <tr><td><kbd>U</kbd> <kbd>D</kbd></td><td>Mặt Trên, mặt Dưới</td></tr>
+            <tr><td><kbd>L</kbd> <kbd>R</kbd></td><td>Mặt Trái, mặt Phải</td></tr>
+            <tr><td><kbd>F</kbd> <kbd>B</kbd></td><td>Mặt Trước, mặt Sau</td></tr>
+            <tr><td><kbd>M</kbd> <kbd>E</kbd> <kbd>S</kbd></td><td>Lớp giữa</td></tr>
+            <tr><td><kbd>Shift</kbd> + phím</td><td>Xoay ngược chiều (R', U'...)</td></tr>
+            <tr><td><kbd>2</kbd> rồi phím mặt</td><td>Xoay nửa vòng 180° (R2...)</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Xoay cả khối</h3>
+          <table>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Xoay góc nhìn (giữ phím để xoay liên tục)</td></tr>
+            <tr><td><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></td><td>Lật cả khối theo trục (Shift = ngược)</td></tr>
+            <tr><td><kbd>Home</kbd></td><td>Đưa góc nhìn về mặc định</td></tr>
+            <tr><td>Kéo chuột vào vùng trống</td><td>Xoay góc nhìn</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Chức năng</h3>
+          <table>
+            <tr><td><kbd>Space</kbd></td><td>Xáo trộn</td></tr>
+            <tr><td><kbd>Backspace</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Hoàn tác</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Đặt lại khối</td></tr>
+            <tr><td><kbd>H</kbd></td><td>Mở / đóng bảng này</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Kéo thả</h3>
+          <p>Nhấn giữ và kéo trên một ô màu để xoay lớp chứa ô đó. Kéo đủ xa (khoảng 30°) rồi thả ra thì lớp sẽ tự xoay trọn 90°.</p>
+          <h3>Bấm giờ</h3>
+          <p>Sau khi xáo trộn, đồng hồ bắt đầu chạy ở nước đi đầu tiên và dừng khi bạn giải xong.</p>
+        </div>
+      </div>
+      <button id="btn-help-close" class="primary">Đóng</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
