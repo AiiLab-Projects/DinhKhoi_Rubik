@@ -8,7 +8,8 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Rubik 3×3</h1>
+    <h1 id="title">Rubik 3×3</h1>
+    <div id="puzzle-picker" class="picker"></div>
     <div class="actions">
       <button id="btn-scramble" class="primary">Xáo trộn <kbd>Space</kbd></button>
       <button id="btn-undo">Hoàn tác <kbd>⌫</kbd></button>
@@ -26,6 +27,7 @@
 
   <main id="stage">
     <div id="scene">
+      <canvas id="poly-canvas" hidden></canvas>
       <div id="cube"></div>
     </div>
     <div id="double-badge" hidden>Nửa vòng (×2): nhấn phím mặt</div>
@@ -91,6 +93,7 @@
     </div>
   </div>
 
+  <script src="poly.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
