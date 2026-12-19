@@ -112,14 +112,8 @@
               st.style.setProperty('--c', COLORS[f.name]);
               if (f.name === 'U' && x === 0 && z === 0) {
                 st.classList.add('brand');
-                st.innerHTML = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="#1b3dff" font-family="Arial, Helvetica, sans-serif" font-weight="900">' +
-                  '<g font-size="100" text-anchor="middle">' +
-                  '<text transform="matrix(.26 .15 -.26 .15 50 6)" x="50" y="82" stroke="#1b3dff" stroke-width="4">G</text>' +
-                  '<text transform="matrix(.26 .15 0 .30 24 21)" x="50" y="82" stroke="#1b3dff" stroke-width="4">A</text>' +
-                  '<text transform="matrix(.26 -.15 0 .30 50 36)" x="50" y="82" stroke="#1b3dff" stroke-width="4">N</text>' +
-                  '</g>' +
-                  '<text x="50" y="91" text-anchor="middle" font-size="14" font-weight="700" textLength="84" lengthAdjust="spacingAndGlyphs">GANCUBE</text>' +
-                  '<text x="84" y="14" font-size="11" font-weight="400">®</text>' +
+                st.innerHTML = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+                  '<text x="50" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="44" fill="#000" textLength="88" lengthAdjust="spacingAndGlyphs">SAO</text>' +
                   '</svg>';
               }
               faceEl.appendChild(st);

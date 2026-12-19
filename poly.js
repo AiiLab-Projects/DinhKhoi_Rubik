@@ -310,13 +310,13 @@
         list.sort((a, b) => a.depth - b.depth);
         items = list;
         ctx.lineJoin = 'round';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 2.5;
         for (const it of list) {
           ctx.beginPath();
           it.p2.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
           ctx.closePath();
           ctx.fillStyle = it.color;
-          ctx.strokeStyle = it.color;
+          ctx.strokeStyle = '#000';
           ctx.fill();
           ctx.stroke();
         }
